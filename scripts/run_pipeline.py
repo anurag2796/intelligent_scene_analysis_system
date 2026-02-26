@@ -13,17 +13,17 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-from modules.preprocessing import ImagePreprocessor
-from modules.filtering import ImageFilter
-from modules.geometry import GeometricTransforms
-from modules.detection import ObjectDetector
-from modules.edges import EdgeDetector
-from modules.binary_ops import BinaryOperations
-from modules.frequency import FrequencyDomain
-from modules.features import FeatureDetector
-from modules.reconstruction_3d import Reconstruction3D
-from modules.motion import MotionAnalyzer
-from modules.deep_learning import DeepLearningCV
+from intelligent_scene_analysis_system.preprocessing import ImagePreprocessor
+from intelligent_scene_analysis_system.filtering import ImageFilter
+from intelligent_scene_analysis_system.geometry import GeometricTransforms
+from intelligent_scene_analysis_system.detection import ObjectDetector
+from intelligent_scene_analysis_system.edges import EdgeDetector
+from intelligent_scene_analysis_system.binary_ops import BinaryOperations
+from intelligent_scene_analysis_system.frequency import FrequencyDomain
+from intelligent_scene_analysis_system.features import FeatureDetector
+from intelligent_scene_analysis_system.reconstruction_3d import Reconstruction3D
+from intelligent_scene_analysis_system.motion import MotionAnalyzer
+from intelligent_scene_analysis_system.deep_learning import DeepLearningCV
 
 class ComputerVisionPipeline:
     def __init__(self):
