@@ -98,6 +98,16 @@ class GeometricTransforms:
         M = cv2.getRotationMatrix2D(center, angle, scale)
         return cv2.warpAffine(image, M, (w, h))
 
+    def rotate(self, image, angle, center=None, scale=1.0):
+        """Rotate image around center (Alias for rotate_image)"""
+        return self.rotate_image(image, angle, center, scale)
+
+    def translate(self, image, x, y):
+        """Translate image by x and y pixels"""
+        M = np.float32([[1, 0, x], [0, 1, y]])
+        h, w = image.shape[:2]
+        return cv2.warpAffine(image, M, (w, h))
+
 if __name__ == "__main__":
     # Example usage
     geo = GeometricTransforms()

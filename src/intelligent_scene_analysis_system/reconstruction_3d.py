@@ -28,16 +28,13 @@ class Reconstruction3D:
 
         return R, t, mask
 
-    def triangulate_points(self, pts1, pts2, camera_matrix, R, t):
+    def triangulate_points(self, pts1, pts2, P1, P2):
         """
         Triangulate 3D points from two views
         pts1, pts2: corresponding 2D points in two images
+        P1, P2: 3x4 projection matrices for the two cameras
         Returns: 4xN homogeneous 3D points
         """
-        # Projection matrices
-        P1 = camera_matrix @ np.hstack([np.eye(3), np.zeros((3, 1))])
-        P2 = camera_matrix @ np.hstack([R, t])
-
         # Triangulate
         points_4d = cv2.triangulatePoints(P1, P2, pts1.T, pts2.T)
 

@@ -35,6 +35,45 @@ class EdgeDetector:
 
         return magnitude, sobel_x, sobel_y
 
+    def sobel_edges(self, image, ksize=3):
+        """Alias for sobel_edge"""
+        magnitude, sobel_x, sobel_y = self.sobel_edge(image, ksize)
+        return magnitude
+
+    def prewitt_edges(self, image):
+        """Apply Prewitt edge detection"""
+        if len(image.shape) == 3:
+            gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        else:
+            gray = image
+
+        kernel_x = np.array([[1, 0, -1], [1, 0, -1], [1, 0, -1]], dtype=int)
+        kernel_y = np.array([[1, 1, 1], [0, 0, 0], [-1, -1, -1]], dtype=int)
+
+        prewitt_x = cv2.filter2D(gray, cv2.CV_64F, kernel_x)
+        prewitt_y = cv2.filter2D(gray, cv2.CV_64F, kernel_y)
+
+        magnitude = np.sqrt(prewitt_x**2 + prewitt_y**2)
+        magnitude = np.uint8(255 * magnitude / np.max(magnitude))
+        return magnitude
+
+    def roberts_edges(self, image):
+        """Apply Roberts cross edge detection"""
+        if len(image.shape) == 3:
+            gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        else:
+            gray = image
+
+        roberts_x = np.array([[1, 0], [0, -1]], dtype=int)
+        roberts_y = np.array([[0, 1], [-1, 0]], dtype=int)
+
+        rx = cv2.filter2D(gray, cv2.CV_64F, roberts_x)
+        ry = cv2.filter2D(gray, cv2.CV_64F, roberts_y)
+
+        magnitude = np.sqrt(rx**2 + ry**2)
+        magnitude = np.uint8(255 * magnitude / np.max(magnitude))
+        return magnitude
+
     def laplacian_edge(self, image, ksize=3):
         """Apply Laplacian edge detection"""
         if len(image.shape) == 3:

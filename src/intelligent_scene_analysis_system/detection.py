@@ -82,6 +82,18 @@ class ObjectDetector:
 
         return boxes[keep].tolist()
 
+    def apply_nms(self, boxes, scores, threshold=0.3):
+        """Alias for non_max_suppression"""
+        return self.non_max_suppression(boxes, scores, threshold)
+
+    def calculate_iou(self, box1, box2):
+        """Alias for compute_iou"""
+        return self.compute_iou(box1, box2)
+
+    def evaluate_detection(self, pred_boxes, gt_boxes, iou_threshold=0.5):
+        """Alias for compute_precision_recall"""
+        return self.compute_precision_recall(pred_boxes, gt_boxes, iou_threshold)
+
     def compute_iou(self, box1, box2):
         """
         Compute Intersection over Union between two boxes
