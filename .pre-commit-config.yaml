@@ -1,0 +1,44 @@
+repos:
+  # Fast, general-purpose pre-commit hooks — catch trailing whitespace,
+  # bad line endings, and broken YAML before any linter even runs.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: ["--maxkb=1000"]  # Guards against accidentally committing model weights.
+      - id: debug-statements      # Catches leftover breakpoint() / pdb calls.
+
+  # Black: opinionated formatter. Running it here (rather than only in CI)
+  # means the commit itself is always clean — no "fix formatting" noise commits.
+  - repo: https://github.com/psf/black
+    rev: 23.12.1
+    hooks:
+      - id: black
+        language_version: python3
+
+  # isort: keeps import ordering deterministic across machines. The black
+  # profile ensures it respects Black's line-length choices.
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+        args: ["--profile", "black"]
+
+  # Flake8: catches logical errors and style violations that Black doesn't
+  # touch (e.g., unused imports, undefined names, complexity warnings).
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.0.0
+    hooks:
+      - id: flake8
+        additional_dependencies:
+          - flake8-bugbear      # Opinionated extra checks (B-series rules).
+          - flake8-comprehensions
+        args:
+          - "--max-line-length=100"
+          # E203 conflicts with Black's slice formatting; W503 is outdated.
+          - "--extend-ignore=E203,W503"
+          - "--per-file-ignores=tests/*:S101"  # assert is fine in tests.

@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intelligent-scene-analysis-system"
+version = "0.1.0"
+description = "Computer vision pipeline for multi-stage scene analysis."
+readme = "readme.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+
+# Pin loosely — consumers can tighten as needed. We avoid `==` here because
+# opencv and torch have heavy native deps that vary per platform.
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "opencv-contrib-python>=4.8",
+    "scipy>=1.11",
+    "scikit-image>=0.21",
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "Pillow>=10.0",
+    "scikit-learn>=1.3",
+    "tqdm>=4.65",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "black>=23.9",
+    "isort>=5.12",
+    "flake8>=6.1",
+    "flake8-bugbear>=23.9",
+    "pre-commit>=3.5",
+]
+
+[project.scripts]
+# Registered console entrypoint; runs scripts/run_pipeline.py logic via the
+# module's callable main() so `pip install -e .` gives you the `isas-run` command.
+isas-run = "intelligent_scene_analysis_system.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+# ── Black ────────────────────────────────────────────────────────────────────
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+# Exclude generated or vendored code from formatting.
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | build
+  | dist
+  | __pycache__
+)/
+'''
+
+# ── isort ────────────────────────────────────────────────────────────────────
+[tool.isort]
+profile = "black"
+line_length = 100
+src_paths = ["src", "tests"]
+
+# ── pytest ───────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Short tracebacks in CI; switch to "long" locally when debugging.
+addopts = "-ra -q --tb=short"
+
+# ── Coverage ─────────────────────────────────────────────────────────────────
+[tool.coverage.run]
+source = ["src"]
+omit = ["*/__main__.py", "*/conftest.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

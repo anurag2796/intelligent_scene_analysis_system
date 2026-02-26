@@ -1,7 +1,108 @@
-# Ignore all large/binary videos
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+MANIFEST
+pip-wheel-metadata/
+.installed.cfg
+
+# Virtual environments — whichever tool the developer prefers.
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# ── Pytest / Coverage ─────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ── Type checker caches ───────────────────────────────────────────────────────
+.mypy_cache/
+.pytype/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+# Strip output cells from notebooks before committing; data lives in data/.
+# Notebook outputs committed to history balloon repo size rapidly.
+*.ipynb
+
+# ── ML / CV — data and model artefacts ───────────────────────────────────────
+# Raw and processed datasets belong in a proper data store, not in git.
+data/raw/*
+data/processed/*
+# But keep the placeholder so the directories survive a fresh clone.
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Training runs, TensorBoard logs, and experiment tracking artefacts.
+outputs/*
+!outputs/.gitkeep
+logs/
+runs/
+wandb/
+mlruns/
+lightning_logs/
+
+# Model checkpoints and weights — often hundreds of MB.
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.onnx
+*.tflite
+*.pb           # TF SavedModel protobuf
+
+# ── Generated media ───────────────────────────────────────────────────────────
+# Visualization dumps and video output shouldn't live in source control.
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tiff
+*.tif
 *.mp4
 *.avi
 *.mov
-data/*
-!data/*.jpg
-!data/*.png
+*.webm
+
+# ── IDE / Editor ──────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── Docs build artefacts ──────────────────────────────────────────────────────
+docs/_build/
+docs/api/
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+.env.local
+.env.*.local
+secrets.yaml
+credentials.json
